@@ -14,14 +14,14 @@ import java.util.List;
 @WebServlet(name = "personaServlet", value = "/persona")
 public class personaServlet extends HttpServlet {
 
-    private  final personaDao personDao = new personaDao();
+    private  final personaDao personaDao = new personaDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         List<persona> lista = personaDao.getAll();
-        request.setAttribute("listaMascotas", lista);
-        request.getRequestDispatcher("gestion-mascotas.jsp").forward(request, response);
+        request.setAttribute("listapersonas", lista);
+        request.getRequestDispatcher("gestion-personas.jsp").forward(request, response);
     }
 
     @Override
@@ -44,7 +44,7 @@ public class personaServlet extends HttpServlet {
             nuevapersona.setCorreoElectronico(correo);
             nuevapersona.setSexo(sexo);
 
-            personDao.create(nuevapersona);
+            personaDao.create(nuevapersona);
         } catch (NumberFormatException e) {
             System.err.println("Error al transformar datos numéricos en el registro: " + e.getMessage());
             e.printStackTrace();

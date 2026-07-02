@@ -18,7 +18,7 @@ public class SQLConnector {
         try {
             // 1. Localizar mis conjuntos de Wallet
             ClassLoader classLoader = SQLConnector.class.getClassLoader();
-            URL walletUrl = classLoader.getResource("wallet.Wallet_persona/");
+            URL walletUrl = classLoader.getResource("wallet/Wallet_persona/");
 
             if (walletUrl == null) {
                 throw new RuntimeException("No se encontró la Wallet");

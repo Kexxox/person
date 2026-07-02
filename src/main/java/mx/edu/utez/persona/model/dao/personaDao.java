@@ -23,6 +23,7 @@ public class personaDao implements dao <persona, Integer> {
             ps.setString(5, entidad.getCorreoElectronico());
             ps.setString(6, entidad.getSexo());
 
+
             int filasAfectadas = ps.executeUpdate();
             return filasAfectadas > 0;
         } catch (SQLException e) {
@@ -36,18 +37,18 @@ public class personaDao implements dao <persona, Integer> {
     public List<persona> getAll() {
         List<persona> datos = new ArrayList<>();
         try (Connection con = SQLConnector.getConnection();
-             PreparedStatement ps = con.prepareStatement("SELECT * FROM persona");
+             PreparedStatement ps = con.prepareStatement("SELECT * FROM PERSONA");
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 persona p = new persona();
                 p.setId(rs.getInt("id"));
                 p.setNombre(rs.getString("nombre"));
-                p.setApellidos(rs.getString("especie"));
+                p.setApellidos(rs.getString("apellidos"));
                 p.setEdad(rs.getInt("edad"));
-                p.setCorreoElectronico(rs.getString("personalidad"));
-                p.setMatricula(rs.getString("foto"));
-                p.setSexo(rs.getString("vacunada"));
+                p.setCorreoElectronico(rs.getString("correoelectronico"));
+                p.setMatricula(rs.getString("matricula"));
+                p.setSexo(rs.getString("sexo"));
                 datos.add(p);
             }
         } catch (SQLException e) {
@@ -58,7 +59,7 @@ public class personaDao implements dao <persona, Integer> {
 
     @Override
     public persona getById(Integer id) {
-        String sql = "SELECT * FROM persona WHERE id = ?";
+        String sql = "SELECT * FROM PERSONA WHERE id = ?";
         try (Connection con = SQLConnector.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -68,11 +69,11 @@ public class personaDao implements dao <persona, Integer> {
                     persona p = new persona();
                     p.setId(rs.getInt("id"));
                     p.setNombre(rs.getString("nombre"));
-                    p.setApellidos(rs.getString("especie"));
+                    p.setApellidos(rs.getString("apellidos"));
                     p.setEdad(rs.getInt("edad"));
-                    p.setMatricula(rs.getString("personalidad"));
-                    p.setCorreoElectronico(rs.getString("foto"));
-                    p.setSexo(rs.getString("Sexo"));
+                    p.setMatricula(rs.getString("correoelectronico"));
+                    p.setCorreoElectronico(rs.getString("matricula"));
+                    p.setSexo(rs.getString("sexo"));
                     return p;
                 }
             }
@@ -109,5 +110,3 @@ public class personaDao implements dao <persona, Integer> {
         return false;
     }
 }
-
-
