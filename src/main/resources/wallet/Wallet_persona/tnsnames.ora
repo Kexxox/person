@@ -1,0 +1,12 @@
+persona_high = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g5e85dda1893a59_persona_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+persona_medium = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g5e85dda1893a59_persona_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+persona_low = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g5e85dda1893a59_persona_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+persona_tp = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g5e85dda1893a59_persona_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+persona_tpurgent = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g5e85dda1893a59_persona_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+
+
